@@ -16,6 +16,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - S1 (spike): visor en Slint con virtualización propia, zoom con Ctrl + rueda, capa de anotaciones arrastrables y nodos accesibles por página (`spikes/s1-visor-slint/`); workflow que publica un ejecutable de Windows para probarlo; informe en `specs/00-producto/spikes/s1-visor-slint.md`.
 - S2 (spike): proceso aislado (`s2-worker`) con socket local + anillo de teselas en memoria compartida y medición en las 4 plataformas por CI (`spikes/s2-worker-ipc/`, informe en `specs/00-producto/spikes/s2-worker-ipc.md`).
 - S3 (spike): comparación de `lopdf` frente a PDFium como fuente de verdad del documento (girar, anotar y eliminar en PDFs de 10, 100 y 1 000 páginas, con guardado incremental) y medición en las 4 plataformas por CI (`spikes/s3-fuente-verdad/`, informe en `specs/00-producto/spikes/s3-fuente-verdad.md`).
+- S5 (spike): edición N1 con PDFium (`SetText` + `GenerateContent`) sobre un corpus de edición propio de 11 PDFs (LibreOffice, Chrome, wkhtmltopdf, LaTeX, ReportLab) y la suite de pdf.js, con validación SSIM y por píxeles fuera de la zona, extracción y color (`spikes/s5-edicion-n1/`, informe en `specs/00-producto/spikes/s5-edicion-n1.md`).
 
 ### Corregido
 - Tests de render: los bitmaps de `pdfium-render` vienen en RGBA (no BGRA); referencias visuales regeneradas.

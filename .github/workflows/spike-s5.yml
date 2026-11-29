@@ -1,0 +1,54 @@
+# Spike S5 (edición N1 con PDFium): ejecuta la evaluación en las cuatro plataformas,
+# publica la tabla en el resumen del job y sube las imágenes de los casos que fallan.
+name: Spike S5 · edición N1
+
+on:
+  pull_request:
+    paths:
+      - "spikes/s5-edicion-n1/**"
+      - ".github/workflows/spike-s5.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    name: Evaluar (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux x64, os: ubuntu-latest }
+          - { name: Windows x64, os: windows-latest }
+          - { name: macOS arm64, os: macos-latest }
+          - { name: macOS Intel, os: macos-15-intel }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: spikes/s5-edicion-n1
+      - name: PDFium fijado
+        run: cargo xtask pdfium fetch
+      - name: Caché del corpus de pruebas
+        uses: actions/cache@v6
+        with:
+          path: corpus/pdfjs
+          key: corpus-${{ hashFiles('corpus/manifest.toml') }}
+      - name: Corpus de pruebas (smoke)
+        run: cargo xtask corpus fetch --set smoke
+      - name: Compilar (release)
+        working-directory: spikes/s5-edicion-n1
+        run: cargo build --release --locked
+      - name: Evaluar
+        working-directory: spikes/s5-edicion-n1
+        run: cargo run --release --locked --bin s5-bench
+      - name: Imágenes de los casos que fallan
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: s5-diferencias-${{ matrix.os }}
+          path: spikes/s5-edicion-n1/target/s5-diferencias
+          if-no-files-found: ignore

@@ -1,0 +1,19 @@
+[package]
+name = "demi-spike-s5"
+description = "Spike S5 de Demi: edición N1 de texto existente con PDFium. Código desechable."
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[[bin]]
+name = "s5-bench"
+path = "src/main.rs"
+
+[dependencies]
+demi-engine = { path = "../../crates/demi-engine" }
+png = "0.18"
+
+# Workspace propio: los spikes no forman parte del workspace principal.
+[workspace]
